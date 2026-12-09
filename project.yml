@@ -7,7 +7,13 @@ targets:
   Hehe:
     type: application
     platform: iOS
-    sources: [Hehe]
+    sources: 
+      - path: .
+        excludes:
+          - README.md
+          - project.yml
+          - .github
+          - .gitignore
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.hehe
