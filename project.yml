@@ -12,7 +12,6 @@ targets:
       - path: Core
       - path: Models
       - path: Services
-      - path: SharedUI
       - path: Features
     settings:
       base:
