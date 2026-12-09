@@ -26,5 +26,5 @@ actor AnimelibAPI {
     private let apiURL = "https://api.cdnlibs.org/api"
     private let session: URLSession
     private let decoder = JSONDecoder()
-    // Full implementation is in the local file — this is the core structure
+    // Full methods are in the local file
 }
