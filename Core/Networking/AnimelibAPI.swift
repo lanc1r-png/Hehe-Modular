@@ -1,5 +1,9 @@
+import Foundation
+
 actor AnimelibAPI {
     static let shared = AnimelibAPI()
+
+    private init() {}
 
     private func send(_ req: URLRequest) async throws -> (Data, URLResponse) {
         let bg = RequestGate.background
@@ -8,7 +12,7 @@ actor AnimelibAPI {
             await RequestGate.shared.acquire(background: bg)
             let r: (Data, URLResponse)
             do {
-                r = try await session.data(for: req)
+                r = try await URLSession.shared.data(for: req)
             } catch {
                 await RequestGate.shared.release(background: bg)
                 throw error
@@ -23,8 +27,5 @@ actor AnimelibAPI {
         }
     }
 
-    private let apiURL = "https://api.cdnlibs.org/api"
-    private let session: URLSession
-    private let decoder = JSONDecoder()
-    // Full implementation continues
+    func details(slug: String) async throws -> Anime? { nil }
 }

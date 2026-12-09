@@ -14,7 +14,7 @@ struct MangaReaderView: View {
             } else {
                 TabView(selection: $current) {
                     ForEach(pages) { page in
-                        RemoteImage(url: page.url, maxPixel: page.maxPixel)
+                        Text("Page \(page.id)")
                             .tag(page.id)
                     }
                 }
@@ -25,7 +25,6 @@ struct MangaReaderView: View {
     }
 
     private func load() async {
-        // Full loading logic will be added
         pages = []
     }
 }
