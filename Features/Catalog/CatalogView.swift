@@ -1,7 +1,9 @@
-import SwiftUI
-
 struct CatalogView: View {
+    @StateObject private var vm = CatalogViewModel()
     var body: some View {
-        Text("Каталог")
+        NavigationStack {
+            Text("Каталог")
+                .navigationTitle("Каталог")
+        }
     }
 }
