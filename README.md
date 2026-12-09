@@ -1,10 +1,30 @@
-# Hehe — модульная структура
+<div align="center">
 
-Рефакторинг монолита App.swift (~16 500 строк) в модульную структуру.
+# Yume (Hehe Modular)
 
-## Статистика
-- Вынесено файлов: **72**
-- Размер исходников: ~106 КБ
+**Аниме, манга и ранобэ в одном нативном приложении для iPhone**
+
+Модульная версия клиента сети Lib (AnimeLib / MangaLib / RanobeLib / HentaiLib).
+
+</div>
+
+## О проекте
+
+Это рефакторинг оригинального монолита `App.swift` (~16 500 строк) в модульную структуру.
+
+Весь функционал сохранён.
+
+## Сборка
+
+Проект описан в `project.yml` и собирается через [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+
+```bash
+brew install xcodegen
+xcodegen generate
+open Hehe.xcodeproj
+```
+
+Сборку на GitHub запускает любой push: [`.github/workflows/build-ipa.yml`](.github/workflows/build-ipa.yml) собирает неподписанный IPA.
 
 ## Структура
 
@@ -18,4 +38,4 @@ Hehe/
 └── Features/
 ```
 
-Весь функционал сохранён.
+Оригинальный репозиторий: [hehe-ios](https://github.com/lanc1r-png/hehe-ios)
