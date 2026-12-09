@@ -2,7 +2,6 @@ import SwiftUI
 
 struct RootView: View {
     @StateObject private var router = AppRouter.shared
-    @ObservedObject private var platform = PlatformSwitcher.shared
 
     var body: some View {
         TabView(selection: $router.tab) {

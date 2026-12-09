@@ -40,7 +40,6 @@ actor RequestGate {
         let until = Date().addingTimeInterval(min(max(retryAfter ?? 15, 3), 90))
         guard until > cooldownUntil else { return }
         cooldownUntil = until
-        Task { @MainActor in RateLimitState.shared.pause(until: until) }
     }
 
     static func inBackground<T>(_ work: () async throws -> T) async rethrows -> T {

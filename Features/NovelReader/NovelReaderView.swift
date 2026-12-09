@@ -1,3 +1,5 @@
+import SwiftUI
+
 struct NovelReaderView: View {
     let novel: Anime
     let chapters: [NovelChapter]
