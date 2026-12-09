@@ -8,8 +8,10 @@ final class RateLimitState: ObservableObject {
 
     func pause(until: Date) {
         isPaused = true
+        let delay = until.timeIntervalSinceNow
+        guard delay > 0 else { isPaused = false; return }
         Task {
-            try? await Task.sleep(until: until)
+            try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
             isPaused = false
         }
     }
