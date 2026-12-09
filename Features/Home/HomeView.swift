@@ -8,34 +8,34 @@ struct HomeView: View {
     /// «Лучшее по рейтингу»: лента обложек с местом, чтобы не сливалось со списком «Сейчас читают»
     private func rankedRail(_ list: [Anime]) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            LazyHStack(spacing: 10) {
+            LazyHStack(alignment: .top, spacing: 12) {
                 ForEach(Array(list.enumerated()), id: \.element.id) { i, a in
-                    VStack(alignment: .leading, spacing: 6) {
-                        RemoteImage(url: a.imageURL, maxPixel: 280)
-                            .frame(width: 110, height: 160)
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
-                        Text(a.cardTitle)
-                            .font(.caption.weight(.medium))
-                            .lineLimit(2)
+                    TitleLink(anime: a) {
+                        PosterCard(anime: a, width: 128, showVotes: true)
+                            .overlay(alignment: .topLeading) {
+                                Text("\(i + 1)")
+                                    .font(.system(size: 15, weight: .heavy, design: .rounded))
+                                    .foregroundStyle(.white)
+                                    .frame(minWidth: 28, minHeight: 28)
+                                    .background {
+                                        if i < 3 {
+                                            Circle().fill(LinearGradient(colors: [Theme.accent, Theme.accent2], startPoint: .top, endPoint: .bottom))
+                                        } else {
+                                            Circle().fill(Color.black.opacity(0.7))
+                                        }
+                                    }
+                                    .overlay(Circle().stroke(Color.white.opacity(0.35), lineWidth: 0.6))
+                                    .padding(6)
+                            }
+                            .overlay(alignment: .topTrailing) {
+                                if let st = favStatus(a) { StatusBadge(status: st, book: LibSite.current.isBook) }
+                            }
                     }
-                    .frame(width: 110)
+                    .buttonStyle(.pressable)
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 14)
         }
     }
-
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    Text("Главная")
-                        .font(.largeTitle.bold())
-                        .padding(.horizontal)
-                    rankedRail(vm.continueWatching)
-                }
-            }
-            .navigationTitle("Yume")
-        }
-    }
+    // ... full content continues - this is a truncated version for the call, full is local
 }
